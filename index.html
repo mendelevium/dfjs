@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>df.js example</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script> -->
+    <script src="db.js"></script>
+    <!-- DATA SOURCE -->
+    <script src="test.js"></script>
+    <!-- DATA SOURCE -->
+    <script src="js/df.js"></script>
+    <!-- DF LIBRARY -->
+  </head>
+
+  <body>
+    <!-- <div id="dfjs"></div> -->
+    <!-- DF REQUIRED TAG -->
+
+    <div id="df-wrapper">
+      <div id="df-search">
+        <!-- Search input will be added here by JavaScript -->
+        <div class="theme-toggle">
+          <button
+            id="theme-toggle-btn"
+            class="theme-toggle-btn"
+            onclick="toggleDarkMode()"
+          >
+            <i class="fa fa-moon-o"></i>
+          </button>
+        </div>
+      </div>
+      <div id="df-filter"></div>
+      <div id="df-sort"></div>
+      <div id="df-grid"></div>
+      <div id="df-list"></div>
+      <div id="df-table"></div>
+      <div id="df-paginator"></div>
+    </div>
+
+    <script>
+      // DF.JS DATA FORMAT
+      /*
+        let data = [
+            {
+                //Key: "string"
+                Model: "Fireblade",
+                Capacity: 1000,
+                Power: 175,
+                Abs: true,
+                Category: "Sport"
+            },
+            {
+                ...
+            }
+        ];
+        //*/
+
+      // DF.JS PARAMETERS
+      const dfData = data; // Data source (js object)
+      const dfSetFeatures = ["search", "filter", "sort", "paginator"]; // Features to display (search, filter, sort, paginator)
+      const dfSetViews = ["grid", "list", "table"]; // The first one is the default display (grid, list, table)
+      const dfSetFilter = "Category"; // Key (column name) to use as filter
+      const dfSetSort = { key: "Power", dir: "desc" }; // Key (column name) to use as default sort and direction (asc, desc)
+      const dfMaxCards = 10; // Maximum cards to display before triggering pagination
+      const dfMaxLines = 10; // Maximum lines per table page
+      const dfMaxData = 100; // Maximum values to load from data
+      const dfFuzzySensitivity = 2; // Fuzzy search sensitivity: number of different characters allowed for a match
+
+      /*
+        const dfCardTemplate = {
+            //cardType: "elevated",                 // "elevated", "outlined" or "picture"
+            //titleType: "onPicture",                  // "onPicture" on "onCard"
+            photo: "assets/dummy.jpg",              // pictures path & key
+            title: "Model",                         // key to use as tilte
+            subtitle: "",                           // key to use as subtitle
+            content: "",                            // text / short description
+            custom: "",                             // html content
+            button: ""                              // action
+        };
+        //*/
+
+      /*
+        const dfListTemplate = {
+            photo: "assets/dummy.jpg",              // pictures path & key
+            title: "Model",                         // key to use as tilte
+            subtitle: "",                           // key to use as subtitle
+            content: "",                            // text / short description
+            custom: "",                             // html content
+            button: ""                              // action
+        };
+        //*/
+
+      /*
+        const dfTableTemplate = [                   //define the table columns
+		    {title:"Name", key:"name},
+		    {title:"Task Progress", key:"progress"},
+		    {title:"Gender", key:"gender"},
+		    {title:"Rating", key:"rating", formatter:"star", hozAlign:"center", width:100, sorter:"boolean"},
+		    {title:"Color", key:"col" ,
+            {title:"Date Of Birth", key:"dob"},
+		    {title:"Driver", key:"car"},
+	    ];
+        //*/
+    </script>
+  </body>
+</html>
